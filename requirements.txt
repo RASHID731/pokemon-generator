@@ -3,3 +3,4 @@ torchvision
 datasets
 matplotlib
 tqdm
+torch-fidelity
