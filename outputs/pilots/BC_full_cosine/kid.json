@@ -1,0 +1,14 @@
+{
+  "checkpoint": "outputs/pilots/BC_full_cosine/latest.pt",
+  "training_step": 2500,
+  "schedule": "cosine",
+  "base_channels": 64,
+  "kid_mean": 0.08613497257232666,
+  "kid_std": 0.0024034487363948378,
+  "generated": 1000,
+  "ddim_steps": 50,
+  "seed": 0,
+  "kid_subset_size": 500,
+  "real": "/Users/vanilla/Documents/Masters/Bio-insp/Pokemon Generation Seminar/data/pokemon_64.pt",
+  "generate_seconds": 233.2
+}

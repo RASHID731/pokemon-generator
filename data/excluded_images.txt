@@ -1,0 +1,41 @@
+# Source images (index in huggan/pokemon, train split) left out of data/pokemon_64_clean.pt.
+# Found by checking each image's outer border, then confirmed by eye. One number per line; '#' starts a comment.
+
+# Checkerboard "transparency" pattern, or a grey vignette, saved into the background pixels
+103
+108
+132
+679
+1174
+2016
+2656
+2659
+3006
+3018
+3062
+3184
+3341
+3384
+3388
+3589
+3927
+4162
+4285
+4286
+
+# Frame lines at the image edges
+1256
+1267
+2367
+2938
+3067
+3193
+3394
+3582
+
+# Solid grey or coloured background instead of white
+166
+1490
+1811
+1900
+2666

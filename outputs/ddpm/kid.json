@@ -1,0 +1,14 @@
+{
+  "checkpoint": "outputs/ddpm/latest.pt",
+  "training_step": 40000,
+  "schedule": "linear",
+  "base_channels": 32,
+  "kid_mean": 0.03425750970840454,
+  "kid_std": 0.0017326191077074293,
+  "generated": 1000,
+  "ddim_steps": 50,
+  "seed": 0,
+  "kid_subset_size": 500,
+  "real": "/Users/vanilla/Documents/Masters/Bio-insp/Pokemon Generation Seminar/data/pokemon_64.pt",
+  "generate_seconds": 227.6
+}

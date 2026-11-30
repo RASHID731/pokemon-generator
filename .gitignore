@@ -1,0 +1,14 @@
+# Python environment and caches
+.venv/
+__pycache__/
+
+# Model weights (71-283 MB each; GitHub refuses files over 100 MB)
+*.pt
+
+# Downloaded dataset cache (recreated by data.py)
+data/hf_cache/
+
+# Local machine files
+.DS_Store
+.claude/settings.local.json
+*.webloc

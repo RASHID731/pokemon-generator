@@ -1,0 +1,1 @@
+KID 0.0190 ± 0.0017 | step 40000 | 1000 images, ddpm, 50 steps, 50 network calls, in 229 s -> kid_ddpm_50steps.json
