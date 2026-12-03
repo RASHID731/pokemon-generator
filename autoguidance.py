@@ -11,8 +11,10 @@ The paper's best weak model was smaller and trained for about 1/16 as long, on t
 The paper combines clean-image guesses. Our network guesses the noise instead, but the clean-image guess is
 (x - sqrt(1 - alpha_bar) * noise) / sqrt(alpha_bar), and the weights w and 1 - w add up to 1, so combining
 the noise guesses gives exactly the same result. It therefore works with any sampler, unchanged.
+The same holds for flow matching: the clean-image guess is x + (1 - t) * velocity, so velocities can be combined too.
 
     python autoguidance.py --guide outputs/pilots/C_cosine/latest.pt --guidance 2
+    python autoguidance.py --checkpoint outputs/flow/latest.pt --guide outputs/pilots/flow_weak/latest.pt --guidance 2
 """
 import argparse
 import time
@@ -22,6 +24,7 @@ import torch
 from torch import nn
 
 from ddim import DDIM
+from flow_matching import FlowMatching
 from sample_ddpm import load_ema
 from utils import get_device, save_grid, sync
 
@@ -61,7 +64,10 @@ def main():
 
     device = get_device()
     model, checkpoint = load_guided(args.checkpoint, args.guide, args.guidance, device)
-    diffusion = DDIM(device=device, schedule=checkpoint.get("schedule", "linear"))
+    if checkpoint.get("method", "ddpm") == "flow":
+        diffusion, sampler = FlowMatching(device=device), "Euler"
+    else:
+        diffusion, sampler = DDIM(device=device, schedule=checkpoint.get("schedule", "linear")), "DDIM"
 
     sync(device)
     started = time.perf_counter()
@@ -69,7 +75,7 @@ def main():
                                  steps=args.steps)
     sync(device)
     seconds = time.perf_counter() - started
-    print(f"{args.n} images, DDIM {args.steps} steps, guided by {args.guide.parent.name} with w = {args.guidance:g}: "
+    print(f"{args.n} images, {sampler} {args.steps} steps, guided by {args.guide.parent.name} with w = {args.guidance:g}: "
           f"{seconds:.1f} s ({seconds / args.n:.3f} s per image)")
     out = args.out or args.checkpoint.parent / f"samples_guided_{args.guide.parent.name}_w{args.guidance:g}.png"
     save_grid(images, out)

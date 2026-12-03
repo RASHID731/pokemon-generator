@@ -1,0 +1,19 @@
+{
+  "checkpoint": "outputs/flow/latest.pt",
+  "method": "flow",
+  "training_step": 40000,
+  "schedule": null,
+  "base_channels": 64,
+  "kid_mean": 0.014450335502624511,
+  "kid_std": 0.0012072584512552189,
+  "fid": 38.77706453996814,
+  "generated": 1000,
+  "sampling_steps": 50,
+  "eta": null,
+  "guide": null,
+  "guidance": null,
+  "seed": 0,
+  "kid_subset_size": 500,
+  "real": "/Users/vanilla/Documents/Masters/Bio-insp/Pokemon Generation Seminar/data/pokemon_64.pt",
+  "generate_seconds": 227.6
+}
